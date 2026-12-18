@@ -27,7 +27,7 @@ export default function Forecast({ items, unit }) {
         {items.map((item) => {
           const Icon = icons[item.condition] || WbSunnyRoundedIcon;
           return (
-            <Grid item xs={6} sm={4} md={2.4} key={item.date}>
+            <Grid size={{ xs: 6, sm: 4, md: 2.4 }} key={item.date}>
               <Paper elevation={0} className="forecast-tile">
                 <Typography variant="caption" color="text.secondary">
                   {new Date(`${item.date}T12:00:00`).toLocaleDateString(undefined, { weekday: "short" })}
