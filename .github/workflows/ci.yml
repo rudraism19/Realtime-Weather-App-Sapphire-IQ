@@ -1,0 +1,30 @@
+name: Weather App CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sapphireiq-weather/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "sapphireiq-weather/**"
+      - ".github/workflows/ci.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sapphireiq-weather
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sapphireiq-weather/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
