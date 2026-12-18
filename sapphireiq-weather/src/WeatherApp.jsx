@@ -12,7 +12,7 @@ import InfoBox from "./components/InfoBox";
 import Forecast from "./components/Forecast";
 import { getWeatherInfo, getForecast } from "./weather";
 
-const DEFAULT_CITY = "Delhi";
+const DEFAULT_CITY = "Bhopal";
 
 export default function WeatherApp() {
   const [weather, setWeather] = useState(null);
