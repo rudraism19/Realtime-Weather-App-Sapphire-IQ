@@ -29,7 +29,7 @@ function temperature(value, unit) {
 
 function Metric({ icon: Icon, label, value }) {
   return (
-    <Grid item xs={6} sm={3}>
+    <Grid size={{ xs: 6, sm: 3 }}>
       <Box className="metric-card">
         <Icon color="primary" />
         <Typography variant="caption" color="text.secondary" display="block">{label}</Typography>
@@ -90,7 +90,7 @@ export default function InfoBox({ info, unit = "C" }) {
           <Metric icon={WaterDropRoundedIcon} label="Humidity" value={`${info.humidity}%`} />
           <Metric icon={AirRoundedIcon} label="Wind speed" value={`${info.windSpeed} m/s`} />
           <Metric icon={CompressRoundedIcon} label="Pressure" value={`${info.pressure} hPa`} />
-          <Metric icon={VisibilityRoundedIcon} label="Visibility" value={`${(info.visibility / 1000).toFixed(1)} km`} />
+          <Metric icon={VisibilityRoundedIcon} label="Visibility" value={`${((info.visibility ?? 0) / 1000).toFixed(1)} km`} />
         </Grid>
 
         <Stack direction="row" justifyContent="space-between" sx={{ mt: 2, pt: 2, borderTop: "1px solid #e7edf5" }}>
