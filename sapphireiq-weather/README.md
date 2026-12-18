@@ -1,32 +1,36 @@
-# SapphireIQ Weather Application 🌤️
+# SapphireIQ Weather Application
 
-SapphireIQ is a responsive weather dashboard built with **React, Vite, Material UI and the OpenWeatherMap REST API**. Search for a city to view current conditions and a five-day forecast.
+**Student:** Rudra Bhullar  
+**Domain:** Frontend  
+**Project type:** Weather dashboard
 
-## Features
+## Overview
 
-- Search weather by city name with controlled input validation
-- Default city loads as **Delhi** when the application starts
-- Current conditions: temperature, feels-like temperature, minimum/maximum temperature, humidity, wind speed, pressure and visibility
-- Five-day forecast summarized from the OpenWeatherMap 5 Day / 3 Hour Forecast endpoint
-- Celsius / Fahrenheit display toggle
-- Dynamic condition icons and a special snowy/frost theme at temperatures of **0°C or below**
-- Loading indicator and contextual API error alerts, including city-not-found feedback
-- Network failures are logged to the browser console for debugging
-- Responsive Material UI layout
+A responsive weather dashboard built with React, Vite, Material UI and the OpenWeatherMap REST API. Users can search for a city and view current weather conditions and a five-day forecast.
 
 ## Tech stack
 
 - React 19 and Vite
-- Material UI (MUI) and MUI Icons
-- OpenWeatherMap Current Weather and 5 Day / 3 Hour Forecast APIs
+- Material UI and MUI Icons
 - JavaScript (ES modules) and CSS
+- OpenWeatherMap Current Weather and 5 Day / 3 Hour Forecast APIs
+
+## Features implemented
+
+- City search with controlled input and minimum two-character validation
+- Default city lookup on application start
+- Current temperature, feels-like temperature, daily minimum/maximum, humidity, wind, pressure and visibility
+- Five-day forecast
+- Celsius/Fahrenheit display toggle
+- Weather-condition icons and temperature-based styling
+- Loading indicator and contextual API/network error messages
+- Responsive Material UI layout
 
 ## Project structure
 
 ```text
 sapphireiq-weather/
 ├── public/
-│   └── winter-weather.svg
 ├── src/
 │   ├── components/
 │   │   ├── Forecast.jsx
@@ -46,111 +50,86 @@ sapphireiq-weather/
 
 ## Getting started
 
-### 1. Clone the repository
+Prerequisites: Node.js version compatible with the Vite version in `package.json`, and npm.
 
 ```bash
 git clone https://github.com/rudraism19/Realtime-Weather-App-Sapphire-IQ.git
 cd Realtime-Weather-App-Sapphire-IQ/sapphireiq-weather
-```
-
-If you already cloned the repository, pull the latest changes from its default branch:
-
-```bash
-git pull
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
 ```
 
-### 3. Get an OpenWeatherMap API key
-
-1. Create an account at [OpenWeatherMap](https://home.openweathermap.org/users/sign_up).
-2. Verify your email address.
-3. Open the [API keys dashboard](https://home.openweathermap.org/api_keys).
-4. Copy an existing key or generate a new one.
-5. If a new key is not active immediately, allow time for activation.
-
-The application calls these endpoints using the same API key:
-
-- Current weather: `/data/2.5/weather`
-- Five-day forecast: `/data/2.5/forecast`
-
-Both requests use metric units (`units=metric`).
-
-### 4. Configure the environment variable
-
-Create a file named `.env` in the `sapphireiq-weather` project root (the same directory as `package.json`). Copy the format from `.env.example` and replace the placeholder:
+Create an OpenWeatherMap account and obtain an API key from https://home.openweathermap.org/api_keys. Copy `.env.example` to `.env` and set:
 
 ```env
 VITE_OPENWEATHER_API_KEY=your_actual_api_key
 ```
 
-Do not add quotation marks or spaces around the equals sign. The real `.env` file is ignored by Git.
-
-### 5. Start the development server
+Then run:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
-
-### 6. Create and preview a production build
+## Build and lint
 
 ```bash
+npm run lint
 npm run build
 npm run preview
 ```
 
 ## Application architecture
 
-- **WeatherApp.jsx:** root/container component. Owns weather, forecast, loading, error, unit and last-updated state. Loads Delhi on mount and passes data down through props.
-- **SearchBox.jsx:** presentational form with local controlled input state. Validates trimmed input and sends the city to WeatherApp through an `onSearch` callback.
-- **weather.js:** performs asynchronous API requests, parses JSON, normalizes weather data and handles HTTP/network errors.
-- **InfoBox.jsx:** prop-driven MUI weather card using Card, CardContent and CardMedia. Applies red text above 30°C, blue text below 10°C, and a snowy/frost presentation at or below 0°C.
-- **Forecast.jsx:** renders the five-day forecast from the parent-provided forecast data.
-- **App.jsx:** backward-compatible re-export of WeatherApp for older imports.
+- **WeatherApp.jsx:** owns weather, forecast, loading, error, temperature-unit and timestamp state; loads the default city and passes data to child components.
+- **SearchBox.jsx:** controlled city input, validation and search callback.
+- **weather.js:** API requests, JSON parsing, response normalization and HTTP/network error handling.
+- **InfoBox.jsx:** reusable current-weather display.
+- **Forecast.jsx:** forecast list display.
+- **App.jsx:** backward-compatible re-export of WeatherApp.
 
-Data flows down from WeatherApp through props; user actions flow upward through callbacks.
+## Learning modules
 
-## Learning modules and PRD checklist
+1. MUI fundamentals and component variants.
+2. Controlled search input, event handling and validation.
+3. Fetch API, async/await, JSON parsing and API error handling.
+4. Reusable prop-driven weather card.
+5. State lifting, callbacks, default city lookup and last-updated timestamp.
+6. Conditional rendering, loading/error feedback, weather icons and temperature conversion.
 
-1. **MUI fundamentals:** Material UI buttons, variants, icons, typography and layout.
-2. **SearchBox:** controlled input, `useState`, `onChange`, `onSubmit`, `preventDefault()`, whitespace trimming and minimum two-character validation.
-3. **Weather API:** OpenWeatherMap API key, `fetch()`, async/await, JSON parsing, data sanitization, wind speed and country extraction, and console logging for network failures.
-4. **InfoBox:** reusable prop-driven MUI Card with CardMedia, CardContent, responsive metrics and temperature color thresholds.
-5. **WeatherApp and state lifting:** parent-owned state, props, callback functions, default Delhi lookup on mount and a Last Updated timestamp.
-6. **Dynamic UI:** condition-based icons, MUI Alert errors including 404 city-not-found, frost mode at temperatures ≤ 0°C, and Celsius/Fahrenheit conversion.
+## Environment variables
 
-## Troubleshooting
-
-| Problem | What to check |
+| Variable | Purpose |
 |---|---|
-| Missing API key message | Ensure `.env` is in the project root and the variable is exactly `VITE_OPENWEATHER_API_KEY`. |
-| API returns 401 | Check the API key and whether it has finished activating. |
-| City returns 404 | Check the city spelling and try a well-known city. |
-| API returns 429 | The API rate limit may have been reached; wait and retry. |
-| Network error | Check internet connectivity and the browser console. |
-| Environment changes are not detected | Stop Vite with `Ctrl + C`, then run `npm run dev` again. |
-| Dependencies are missing | Run `npm install` from the directory containing `package.json`. |
+| `VITE_OPENWEATHER_API_KEY` | OpenWeatherMap API key |
+
+Never commit the real `.env` file. Vite exposes `VITE_*` variables in the client bundle, so this key is visible to users. For production, proxy requests through a backend and apply rate limits.
+
+## API reference
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/data/2.5/weather` | Current weather by city |
+| GET | `/data/2.5/forecast` | Five-day / three-hour forecast |
+
+Both endpoints are called on the OpenWeatherMap host using metric units.
+
+## Tests and quality checks
+
+No automated unit or browser test suite is currently included. Run `npm run lint` and `npm run build`. Manually test valid and invalid city searches, missing/invalid API keys, network errors, loading state, temperature conversion and responsive layouts at 375px, 768px and desktop widths.
 
 ## Deployment
 
-Deploy the `sapphireiq-weather` directory to Vercel or Netlify:
+Deploy this application directory to Vercel or Netlify. Set the build command to `npm run build`, output directory to `dist`, and configure `VITE_OPENWEATHER_API_KEY` in the hosting dashboard.
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `VITE_OPENWEATHER_API_KEY`
+**Live URL:** Not verified. Add the actual tested deployment URL before submission.
 
-Redeploy after changing hosting environment variables.
+## Screenshots
 
-## API key security
+Screenshots are not currently stored in this repository. Capture genuine desktop, tablet and mobile screenshots from the running application before final submission.
 
-**Important:** Vite exposes variables prefixed with `VITE_` in the client-side bundle. This is convenient for a learning project, but the API key is visible to users in the browser and must not be treated as a secret. Never commit your real `.env` file. For a public production application, proxy weather requests through a backend/serverless function and apply appropriate rate limits.
+## Known limitations
 
----
-
-Built as a hands-on React learning project: **SapphireIQ Weather Application**.
+- The API key is client-visible because this is a Vite frontend-only learning project.
+- Weather data depends on OpenWeatherMap availability, API-key activation and rate limits.
+- No automated tests are included.
+- Deployment and cross-device browser checks must be completed before submission.
