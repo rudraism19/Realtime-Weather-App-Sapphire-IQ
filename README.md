@@ -131,7 +131,7 @@ npm run preview
 
 ## Deployment
 
-You can deploy the `sapphireiq-weather` application directory to a Vite-compatible host such as [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/).
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml` that builds the `sapphireiq-weather` app and deploys it to GitHub Pages. In GitHub, open **Settings → Pages** and select **GitHub Actions** as the deployment source. Add a repository Actions secret named `VITE_OPENWEATHER_API_KEY` with your OpenWeatherMap key before deployment; without it, the site can load but weather requests will show the missing-key error. Push changes to `main` or run the deployment workflow manually. The expected Pages URL is `https://rudraism19.github.io/Realtime-Weather-App-Sapphire-IQ/` once Pages is enabled and the deployment succeeds. You can alternatively deploy the `sapphireiq-weather` directory to [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/).
 
 - Set the build command to `npm run build`.
 - Set the output directory to `dist`.
