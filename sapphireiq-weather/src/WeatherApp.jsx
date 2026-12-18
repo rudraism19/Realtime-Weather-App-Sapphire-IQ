@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert, Box, Button, Chip, CircularProgress, Container, Divider,
   Paper, Stack, Switch, Typography
@@ -21,9 +21,11 @@ export default function WeatherApp() {
   const [loading, setLoading] = useState(false);
   const [unit, setUnit] = useState("C");
   const [lastUpdated, setLastUpdated] = useState(null);
+  const requestIdRef = useRef(0);
 
   // WeatherApp owns shared data; child components receive data through props.
   const updateInfo = useCallback(async (city) => {
+    const requestId = ++requestIdRef.current;
     setLoading(true);
     setError("");
     try {
@@ -31,19 +33,23 @@ export default function WeatherApp() {
         getWeatherInfo(city),
         getForecast(city)
       ]);
+      if (requestId !== requestIdRef.current) return;
       setWeather(current);
       setForecast(nextForecast);
       setLastUpdated(new Date());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      if (requestId === requestIdRef.current) {
+        setError(err instanceof Error ? err.message : "Something went wrong.");
+      }
     } finally {
-      setLoading(false);
+      if (requestId === requestIdRef.current) setLoading(false);
     }
   }, []);
 
   // Load the PRD's default city once when the root component mounts.
   useEffect(() => {
     updateInfo(DEFAULT_CITY);
+    return () => { requestIdRef.current += 1; };
   }, [updateInfo]);
 
   const handleSearch = (city) => updateInfo(city);
