@@ -11,7 +11,7 @@ SapphireIQ is a responsive weather dashboard built with **React, Vite, Material 
 - Celsius / Fahrenheit display toggle
 - Weather-condition icons and responsive dashboard layout
 - Loading indicator and readable API error messages
-- Default weather lookup for Bhopal
+- Default weather lookup for Delhi
 
 ## Tech stack
 
